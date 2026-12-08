@@ -128,7 +128,8 @@ require("binds")
 | 键 | 用途 |
 |---|---|
 | `F1`–`F8` | 工作区 11–18（+SHIFT 移窗口） |
-| `F9` / `F10` / `F11` | 静音 / 音量- / 音量+ |
+| `F9` | 蓝牙开关（`~/.local/bin/bt-toggle.sh`） |
+| `F10` / `F11` | 留空 |
 | `F12` | 开关笔记本内屏 |
 
 ### 截图与取色
@@ -144,9 +145,10 @@ require("binds")
 
 | 快捷键 | 动作 |
 |---|---|
-| `SUPER + F9` / `XF86AudioMute` | 静音切换 |
-| `SUPER + F10` / `XF86AudioLowerVolume` | 音量 -5% |
-| `SUPER + F11` / `XF86AudioRaiseVolume` | 音量 +5%（封顶 100%） |
+| `SUPER + F9` | 蓝牙开关（先停守候服务再断电，避免被自动开回） |
+| `XF86AudioMute` | 静音切换 |
+| `XF86AudioLowerVolume` | 音量 -5% |
+| `XF86AudioRaiseVolume` | 音量 +5%（封顶 100%） |
 | `XF86AudioMicMute` | 麦克风静音 |
 | `XF86MonBrightnessUp/Down` | 亮度 ± |
 | `XF86AudioPlay/Pause/Next/Prev` | playerctl 媒体控制 |
@@ -330,7 +332,7 @@ hyprctl -j getoption general:gaps_out    # 和配置文件逐个比对
 放一个翻译脚本，并给 waybar 前置 PATH。**注意 Hyprland 会话自身的 PATH 不含
 `~/.local/bin`**，所以那种方案必须显式塞 PATH 才生效。
 
-### 7.4 `SUPER+F9/F10/F11` 没反应
+### 7.4 音量键没反应（历史排障：原 `SUPER+F9/F10/F11`，现已改为 `XF86Audio*`）
 
 **现象**：键位在 `hyprctl binds` 里注册正常，按下去毫无反应。
 

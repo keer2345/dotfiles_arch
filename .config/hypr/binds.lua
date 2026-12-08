@@ -63,7 +63,7 @@ for i = 1, 10 do
 end
 
 -- F1-F8 切换工作区 11-18（SUPER + 1..0 已覆盖 1-10，这里接着往后排）
--- 注意：F9/F10/F11 是音量（静音/减/加），F12 是开关内屏，所以 F 键只剩 F1-F8 可用
+-- 注意：F9 是蓝牙开关，F10/F11 留空，F12 是开关内屏，所以 F 键只剩 F1-F8 可用
 local extraKeys = { "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8" }
 for idx, key in ipairs(extraKeys) do
     local ws = 10 + idx
@@ -116,9 +116,9 @@ hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(volUp), { locked = true, repeati
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(volDown), { locked = true, repeating = true })
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd(volMute), { locked = true, repeating = true })
 
-hl.bind(mainMod .. " + F11", hl.dsp.exec_cmd(volUp), { locked = true, repeating = true })
-hl.bind(mainMod .. " + F10", hl.dsp.exec_cmd(volDown), { locked = true, repeating = true })
-hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd(volMute), { locked = true, repeating = true })
+-- F9/F10/F11 已从音量改为：F9 蓝牙开关，F10/F11 留空。
+-- 音量仍可用 XF86Audio* 多媒体键（键盘上专门的音量键）。
+hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("/home/keer/.local/bin/bt-toggle.sh"))
 
 -- 麦克风静音：走 input-volume，OSD 图标是话筒
 hl.bind(
