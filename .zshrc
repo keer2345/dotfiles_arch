@@ -1,220 +1,150 @@
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+# ─── zsh 配置 ───────────────────────────────────────────────────────
+# 结构：oh-my-zsh → 环境/PATH → 工具加载 → 别名 → 函数 → ZLE 钩子
+# 备份：~/.zshrc.bak-20261213（2026-12-13 整理前）
 
-# Path to your Oh My Zsh installation.
+# ─── oh-my-zsh ──────────────────────────────────────────────────────
 export ZSH="$HOME/.oh-my-zsh"
-
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time Oh My Zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="robbyrussell"
 
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
-
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
-
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-# HYPHEN_INSENSITIVE="true"
-
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
-
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
-
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
+# 插件：autojump 自带 `j` 别名（下方按需移除）；syntax-highlighting 必须最后加载
 plugins=(
-  git 
-  history   # 历史命令增强
-  autojump  # 目录跳转
-  sudo      # 按两次 ESC 添加 sudo
-
-  # 第三方插件：
-  # 安装 zsh-autosuggestions
-  # git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+  git
+  history
+  autojump
+  sudo
   zsh-autosuggestions
-  # 安装 zsh-syntax-highlighting
-  # git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
   zsh-syntax-highlighting
 )
 
-source $ZSH/oh-my-zsh.sh
+source "$ZSH/oh-my-zsh.sh"
 
-# User configuration
-
-# export MANPATH="/usr/local/man:$MANPATH"
-
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
-
-# Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='nvim'
-# fi
-
-# Compilation flags
-# export ARCHFLAGS="-arch $(uname -m)"
-
-# Set personal aliases, overriding those provided by Oh My Zsh libs,
-# plugins, and themes. Aliases can be placed here, though Oh My Zsh
-# users are encouraged to define aliases within a top-level file in
-# the $ZSH_CUSTOM folder, with .zsh extension. Examples:
-# - $ZSH_CUSTOM/aliases.zsh
-# - $ZSH_CUSTOM/macos.zsh
-# For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
-
-# SSH
-alias ssh_aliyun="ssh keer@120.78.231.219"
-alias ssh_tencent="ssh keer@175.178.230.127"
-
-alias r=ranger
-
-alias eproxy='export http_proxy=http://127.0.0.1:7890 https_proxy=http://127.0.0.1:7890'
-alias dproxy='unset http_proxy https_proxy'
-
-alias idea='~/Software/JetBrains/IDEA/bin/idea.sh > ~/Software/JetBrains/IDEA/output.log 2>&1'
-alias vim="nvim"
-alias ngrep='grep -r --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git --exclude-dir=.venv --exclude-dir=__pycache__'
-alias kclock="tty-clock -c -C 2 -s -f -B -D"
-
-# Remove j alias and properly load autojump
+# ─── autojump ───────────────────────────────────────────────────────
+# omz 的 autojump 插件已 source 过；不要再手动 source 一遍。
+# 不想要 `j` 简写，用 `autojump` 全名（去掉此行即恢复 `j`）。
 unalias j 2>/dev/null
 
-# Load autojump if available
-if [ -f /usr/share/autojump/autojump.zsh ]; then
-    source /usr/share/autojump/autojump.zsh
-fi
-
-
-export MAVEN_HOME=/home/keer/Software/apache-maven-3.9.11
-export PATH=${MAVEN_HOME}/bin:$PATH
-
-
-. "$HOME/.local/bin/env"
-
-eval $(thefuck --alias fk) 
-
-# rust mirrors
+# ─── 环境变量 ────────────────────────────────────────────────────────
+# Rust 镜像
 export RUSTUP_UPDATE_ROOT=https://mirrors.tuna.tsinghua.edu.cn/rustup/rustup
 export RUSTUP_DIST_SERVER=https://mirrors.tuna.tsinghua.edu.cn/rustup
 
-# Go 二进制文件安装位置
-export GOPATH=$HOME/go
-
-# 把 Go 工具加入 PATH（不然敲命令找不到）
-export PATH=$PATH:$GOPATH/bin
-
-# 模块代理（国内用户建议用阿里云镜像，速度飞起🚀）
+# Go（GOPROXY 保留国内加速；官方源见下行注释）
+export GOPATH="$HOME/go"
 # export GOPROXY=https://proxy.golang.org,direct
-# 国内加速方案：
 export GOPROXY=https://goproxy.cn,direct
-#export GOSUMDB=sum.golang.google.cn
 
-# Arch Linux 不需要添加 /usr/local/go/bin
-# Go 二进制已经在系统 PATH 中
+# Maven
+export MAVEN_HOME="$HOME/Software/apache-maven-3.9.11"
 
-
-
-eval $(thefuck --alias)
-
-
-# 挂载硬盘
-alias fdisk='sudo fdisk -l'
-# 
-# 挂载东芝500G移动硬盘
-alias m-toshiba='sudo mount -t ntfs-3g /dev/sda1 /mnt/disk/toshiba500g -o iocharset=utf8'
-# 卸载东芝500G移动硬盘
-alias um-toshiba='sudo umount /mnt/disk/toshiba500g'
-# 查看硬盘挂载状态
-alias ls-toshiba='lsblk | grep -A 2 sda'
-#
-# 挂载三星250G移动硬盘 (ntfs)
-# alias m-samsung='sudo mount /dev/sdc1 /mnt/disk/samsung250g'
-# 卸载三星250G移动硬盘
-# alias um-samsung='sudo umount /mnt/disk/samsung250g'
-# 查看硬盘挂载状态
-# alias ls-samsung='lsblk | grep -A 2 sda'
-#
-#
-# 挂载三星250G移动硬盘 (ext4)
-alias m-samsung='mount /mnt/disk/samsung250g'
-# 卸载三星250G移动硬盘 (ext4)
-alias um-samsung='umount /mnt/disk/samsung250g'
-#
-# 挂载西部数据2T移动硬盘
-alias m-wd='sudo mount -t ntfs-3g /dev/sda1 /mnt/disk/westdata2t -o iocharset=utf8'
-# 卸载西部数据2T移动硬盘
-alias um-wd='sudo umount /mnt/disk/westdata2t'
-# 查看硬盘挂载状态
-alias ls-wd='lsblk | grep -A 2 sda'
-
-eval $(keychain --eval --quiet ~/.ssh/id_ed25519)
-
-export PATH="$HOME/.cargo/bin:$PATH"
-
-# GoHome on external drive (added by migrate_go_home.sh)
-export PATH="/mnt/disk/samsung250g/GoHome/bin:$PATH"
-
-
-alias ruffall='uv run ruff check --fix && uv run ruff format'
+# uv 缓存放到移动硬盘（盘不在时 uv 会回落到默认缓存，不阻塞）
 export UV_CACHE_DIR="/mnt/disk/samsung250g/.cache/uv"
 
-source /usr/share/nvm/init-nvm.sh
+# ─── PATH ───────────────────────────────────────────────────────────
+# 一次组装，避免多次 prepend 造成顺序混乱。靠前的优先。
+path=(
+  "/mnt/disk/samsung250g/GoHome/bin"   # GoHome（外部盘）
+  "$HOME/.cargo/bin"                    # Rust
+  "$HOME/.local/bin"                    # uv / 本地脚本（原 .local/bin/env 的等价效果）
+  "$MAVEN_HOME/bin"                     # mvn
+  "$GOPATH/bin"                         # go install 产物
+  $path
+)
+export PATH
 
+# ─── nvm / node ─────────────────────────────────────────────────────
+# 不再每次启动 source nvm.sh（约 0.5s）。默认 node 版本直接进 PATH，
+# node / npm / npx 立即可用（含 shebang 场景）；nvm 命令本身懒加载。
+export NVM_DIR="$HOME/.nvm"
+if [[ -d "$NVM_DIR/versions/node" ]]; then
+  _node_bin=$(ls -d "$NVM_DIR"/versions/node/*/bin 2>/dev/null | sort -V | tail -1)
+  [[ -n "$_node_bin" ]] && path=("$_node_bin" $path) && export PATH
+  unset _node_bin
+fi
 
+nvm() {
+  unfunction nvm 2>/dev/null
+  source /usr/share/nvm/init-nvm.sh
+  nvm "$@"
+}
+
+# ─── thefuck ────────────────────────────────────────────────────────
+# 只 eval 一次生成 fk，fuck 作为其别名（原先 eval 了两次，白花约 200ms）。
+if (( $+commands[thefuck] )); then
+  eval "$(thefuck --alias fk 2>/dev/null)"
+  alias fuck='fk'
+fi
+
+# ─── ssh-agent ──────────────────────────────────────────────────────
+# 只读 keychain 导出的环境文件：纯文件读取，0 进程、不抢 state 锁。
+# 绝不要在启动时调 `keychain add` 或旧式 `keychain --eval <key>`：它会在终端里
+# 停下等 "Press Enter to run ssh-add"，随后再问私钥口令 —— 配合 2>/dev/null
+# 就是静默死等，而且它持着 state 锁，会让之后所有 keychain 调用一起卡住。
+# 需要把私钥装进 agent 时，手动执行一次：keychain add ~/.ssh/id_ed25519
+if [[ -t 0 ]] && (( $+commands[keychain] )); then
+  for _kc_env in "$HOME"/.keychain/*-sh(Nom[1]); do
+    source "$_kc_env"
+  done
+  unset _kc_env
+  # 兜底：没有环境文件或 socket 已失效时才起 agent（只起 agent，不加载私钥）。
+  # -k 1：keychain 不退时 1 秒后 SIGKILL，避免又被 state 锁拖住。
+  if [[ -z "$SSH_AUTH_SOCK" || ! -S "$SSH_AUTH_SOCK" ]]; then
+    _kc_eval=$(timeout -k 1 3 keychain agent start --eval 2>/dev/null)
+    [[ -n "$_kc_eval" ]] && eval "$_kc_eval"
+    unset _kc_eval
+  fi
+fi
+
+# ─── 别名：常用 ─────────────────────────────────────────────────────
+alias vim='nvim'
+alias r='ranger'
+alias kclock='tty-clock -c -C 2 -s -f -B -D'
+alias idea='$HOME/Software/JetBrains/IDEA/bin/idea.sh > $HOME/Software/JetBrains/IDEA/output.log 2>&1'
+
+# 递归 grep，自动跳过常见大目录
+alias ngrep='grep -r --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.git --exclude-dir=.venv --exclude-dir=__pycache__'
+
+# 代理开关
+alias eproxy='export http_proxy=http://127.0.0.1:7890 https_proxy=http://127.0.0.1:7890'
+alias dproxy='unset http_proxy https_proxy'
+
+# 注意：覆盖了真实的 `fdisk` 命令（分区操作会被吞成只读列表）。
+# 需要真正分区时用 `command fdisk` 或 /sbin/fdisk。
+alias fdisk='sudo fdisk -l'
+
+# ─── 别名：SSH ──────────────────────────────────────────────────────
+alias ssh_aliyun='ssh keer@120.78.231.219'
+alias ssh_tencent='ssh keer@175.178.230.127'
+
+# ─── 别名：外接硬盘 ─────────────────────────────────────────────────
+# 不要写死 /dev/sdX：插拔顺序或换盘后设备名会变（sda1 就从三星变成过东芝）。
+# 设备识别交给 /etc/fstab 里的 UUID，这里一律按「挂载点」操作，由 fstab 反查设备。
+# 前提：fstab 有对应条目且带 user 选项，普通用户才能免 sudo 挂载。
+alias m-toshiba='mount /mnt/disk/toshiba500g'
+alias m-samsung='mount /mnt/disk/samsung250g'
+alias m-wd='mount /mnt/disk/westdata2t'
+
+# 卸载：先按普通用户试，失败再回退 sudo。
+# 免 sudo 的前提有两个（缺一就要密码）：
+#   1) fstab 该行有 user 选项 —— 已有；
+#   2) 这块盘是「你自己」挂的。root 挂的 FUSE 盘在 mountinfo 里是 user_id=0，
+#      内核只允许挂载属主卸载，umount 的 setuid 也救不了。
+_um() {
+  umount "$1" && return 0
+  print -u2 "普通用户卸载失败，改用 sudo（可能需要输密码）"
+  sudo umount "$1"
+}
+um-toshiba() { _um /mnt/disk/toshiba500g }
+um-samsung() { _um /mnt/disk/samsung250g }
+um-wd()      { _um /mnt/disk/westdata2t }
+
+# 列块设备 + UUID + 挂载点，插拔后排查用（替代原来 grep sda 的写法）
+alias disks='lsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINT'
+
+# ─── 别名：Python / uv ──────────────────────────────────────────────
+alias ruffall='uv run ruff check --fix && uv run ruff format'
+
+# ─── 函数 ───────────────────────────────────────────────────────────
+# 用 uv 环境给当前目录注册 Jupyter kernel
 uv-kernel-install() {
   local name="${1:-$(basename "$PWD")}"
   uv run ipython kernel install --user \
@@ -222,16 +152,16 @@ uv-kernel-install() {
     --display-name "$name (uv)"
 }
 
-# ── Ctrl+Shift+V 智能粘贴 ────────────────────────────────────────────
-# kitty 保持原生粘贴，所以文本在 zsh / nvim / ssh 里都能正常粘。
-# 这里只挂 zsh 的 bracketed-paste 钩子：粘进来的内容如果全是 file:// URI，
-# 就把文件复制到当前目录；否则原样插入命令行（不会把换行当回车执行）。
+# ─── Ctrl+Shift+V 智能粘贴 ──────────────────────────────────────────
+# kitty 保持原生粘贴，文本在 zsh / nvim / ssh 里都正常。
+# 这里只挂 bracketed-paste 钩子：粘进来若全是 file:// URI，就把文件复制到
+# 当前目录；否则原样插入（多行不会被当回车执行）。
 smart-bracketed-paste() {
   local pasted line only_uris=1 names at
-  zle .bracketed-paste pasted       # 取走终端送来的粘贴内容
+  zle .bracketed-paste pasted
   [[ -n "$pasted" ]] || return
 
-  # 兼容 CRLF 和 gnome-copied-files 的 copy/cut 首行
+  # 兼容 CRLF 与 gnome-copied-files 的 copy/cut 首行
   for line in ${(f)pasted}; do
     line=${line%$'\r'}
     [[ -z "$line" || "$line" == copy || "$line" == cut ]] && continue
@@ -244,7 +174,6 @@ smart-bracketed-paste() {
     return
   fi
 
-  # 普通文本：插入到光标处（zsh 下标从 1 开始，CURSOR 从 0 开始）
   at=$CURSOR
   BUFFER="${BUFFER[1,at]}$pasted${BUFFER[at+1,-1]}"
   CURSOR=$(( at + ${#pasted} ))
