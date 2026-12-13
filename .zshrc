@@ -119,9 +119,19 @@ alias ssh_tencent='ssh keer@175.178.230.127'
 # 不要写死 /dev/sdX：插拔顺序或换盘后设备名会变（sda1 就从三星变成过东芝）。
 # 设备识别交给 /etc/fstab 里的 UUID，这里一律按「挂载点」操作，由 fstab 反查设备。
 # 前提：fstab 有对应条目且带 user 选项，普通用户才能免 sudo 挂载。
-alias m-toshiba='mount /mnt/disk/toshiba500g'
-alias m-samsung='mount /mnt/disk/samsung250g'
-alias m-wd='mount /mnt/disk/westdata2t'
+# 挂载：先试普通用户，失败回退 sudo。
+# 免 sudo 是否能成，取决于 fstab 用哪个驱动：
+#   ntfs3（内核驱动）→ setuid 的 mount(8) 替你开设备，普通用户可挂；
+#   ntfs-3g（外部 FUSE）→ 它自己不是 setuid，打不开块设备，非 root 一定失败
+#     （报 "Unprivileged user can not mount NTFS block devices using the external FUSE library"）。
+_m() {
+  mount "$1" && return 0
+  print -u2 "普通用户挂载失败，改用 sudo（可能需要输密码）"
+  sudo mount "$1"
+}
+m-toshiba() { _m /mnt/disk/toshiba500g }
+m-samsung() { _m /mnt/disk/samsung250g }
+m-wd()      { _m /mnt/disk/westdata2t }
 
 # 卸载：先按普通用户试，失败再回退 sudo。
 # 免 sudo 的前提有两个（缺一就要密码）：
