@@ -75,24 +75,19 @@ if (( $+commands[thefuck] )); then
 fi
 
 # ─── ssh-agent ──────────────────────────────────────────────────────
-# 只读 keychain 导出的环境文件：纯文件读取，0 进程、不抢 state 锁。
-# 绝不要在启动时调 `keychain add` 或旧式 `keychain --eval <key>`：它会在终端里
-# 停下等 "Press Enter to run ssh-add"，随后再问私钥口令 —— 配合 2>/dev/null
-# 就是静默死等，而且它持着 state 锁，会让之后所有 keychain 调用一起卡住。
-# 需要把私钥装进 agent 时，手动执行一次：keychain add ~/.ssh/id_ed25519
-if [[ -t 0 ]] && (( $+commands[keychain] )); then
-  for _kc_env in "$HOME"/.keychain/*-sh(Nom[1]); do
-    source "$_kc_env"
-  done
-  unset _kc_env
-  # 兜底：没有环境文件或 socket 已失效时才起 agent（只起 agent，不加载私钥）。
-  # -k 1：keychain 不退时 1 秒后 SIGKILL，避免又被 state 锁拖住。
-  if [[ -z "$SSH_AUTH_SOCK" || ! -S "$SSH_AUTH_SOCK" ]]; then
-    _kc_eval=$(timeout -k 1 3 keychain agent start --eval 2>/dev/null)
-    [[ -n "$_kc_eval" ]] && eval "$_kc_eval"
-    unset _kc_eval
-  fi
+# 用 systemd 的 socket-activated agent：ssh-agent.socket 已 enable，
+# socket 固定在 $XDG_RUNTIME_DIR/ssh-agent.socket，首次连接时 systemd 自动拉起
+# ssh-agent.service。纯环境变量，0 进程开销，不碰 keychain 的 state 锁。
+# 私钥带口令：首次 git/ssh 会问一次，之后由 ~/.ssh/config 的 AddKeysToAgent
+# 缓存进 agent，直到本次登录结束（重启/重新登录后第一次再问）。
+# （不再 source ~/.keychain/*-sh：那是 keychain 的旧 socket，进程早没了，
+#   指过去只会让 ssh 连一个死 socket，导致每次都重新问口令。）
+_ssh_sock="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/ssh-agent.socket"
+if [[ -S "$_ssh_sock" ]]; then
+  export SSH_AUTH_SOCK="$_ssh_sock"
+  unset SSH_AGENT_PID
 fi
+unset _ssh_sock
 
 # ─── 别名：常用 ─────────────────────────────────────────────────────
 alias vim='nvim'
@@ -112,8 +107,8 @@ alias dproxy='unset http_proxy https_proxy'
 alias fdisk='sudo fdisk -l'
 
 # ─── 别名：SSH ──────────────────────────────────────────────────────
-alias ssh_aliyun='ssh keer@120.78.231.219'
 alias ssh_tencent='ssh keer@175.178.230.127'
+alias kssh_tencent='kitten ssh keer@175.178.230.127'
 
 # ─── 别名：外接硬盘 ─────────────────────────────────────────────────
 # 不要写死 /dev/sdX：插拔顺序或换盘后设备名会变（sda1 就从三星变成过东芝）。
@@ -149,6 +144,9 @@ um-wd()      { _um /mnt/disk/westdata2t }
 
 # 列块设备 + UUID + 挂载点，插拔后排查用（替代原来 grep sda 的写法）
 alias disks='lsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINT'
+
+# git
+alias gitm='git sw main && git merge dev && git push && git sw dev'
 
 # ─── 别名：Python / uv ──────────────────────────────────────────────
 alias ruffall='uv run ruff check --fix && uv run ruff format'

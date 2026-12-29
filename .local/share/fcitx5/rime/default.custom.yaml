@@ -1,0 +1,11 @@
+# Rime 全局自定义（patch 到 /usr/share/rime-data/default.yaml）
+# 文档：https://github.com/iDvel/rime-ice  /  https://rime.im/docs/
+patch:
+  # 方案列表：系统默认只列了 luna_pinyin / bopomofo / cangjie5 等官方方案，
+  # 不含 archlinuxcn 打包的雾凇拼音，这里补上。
+  schema_list:
+    - schema: rime_ice   # 雾凇拼音（简体全拼）
+    - schema: wubi86     # 加入五笔86
+
+  # 每页候选词数（默认 5）
+  "menu/page_size": 7
