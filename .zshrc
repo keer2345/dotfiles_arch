@@ -147,6 +147,7 @@ alias disks='lsblk -o NAME,SIZE,TYPE,FSTYPE,LABEL,UUID,MOUNTPOINT'
 
 # git
 alias gitm='git sw main && git merge dev && git push && git sw dev'
+alias gitk='git sw keer && git merge dev && git push && git sw dev'
 
 # ─── 别名：Python / uv ──────────────────────────────────────────────
 alias ruffall='uv run ruff check --fix && uv run ruff format'

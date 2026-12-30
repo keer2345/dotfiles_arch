@@ -500,6 +500,38 @@ $S restore  # 65535
 
 ---
 
+### 7.11 登录后首次点击 waybar 工作区卡 1–2 秒
+
+**现象**：每次登录后的第一次鼠标点击 waybar 工作区编号，整个桌面冻结约 1–2 秒；
+`SUPER+数字` 切工作区不卡，之后再点也不卡。
+
+**原因链**（已实测确认）：
+
+1. waybar-git 的 `IPC::dispatch()` 首次被调用（就是第一次点击）才执行
+   `isLuaProtocol()` 协议探测，向 Hyprland 发 `systeminfo` 请求，结果缓存在 waybar 进程内。
+2. Hyprland 在**主事件循环里同步**处理 `systeminfo`，其中 `SystemInfo.cpp` 会
+   `execAndGet("lspci -vnn | grep -E '(VGA|Display|3D)'")`。
+3. 本机 NVIDIA MX450（nouveau 驱动）`power/control=auto`，平时是 `suspended`（D3cold）。
+   `lspci` 读 PCI 配置空间会把它唤醒，耗时约 **1.26 秒**；合成器主循环被堵死，
+   日志可见 libinput `SYN_DROPPED` 和 `scheduled expiry is in the past (-308ms), your system is too slow`。
+4. 首次点击后协议探测结果已缓存，且独显刚被唤醒（5 秒后才重新挂起），所以后续点击正常；
+   下次重新登录独显又处于 suspended，于是首次点击再次触发。
+
+**处理**（无需 root、不用重编 waybar / Hyprland）：
+
+- 包装脚本 `~/.local/lib/hypr-nowake/lspci`：仅当祖先进程是 `Hyprland` 时输出
+  `~/.local/lib/hypr-nowake/lspci-cache.txt`（安装时抓的真实 `lspci -vnn` 全量输出），
+  其它场景（终端手动执行等）`exec /usr/bin/lspci "$@"`。
+- `hyprland.lua` 的 ENVIRONMENT VARIABLES 段把该目录前置到 Hyprland 的 `PATH`
+  （`hl.env` 内部是 `setenv`，Hyprland 自己 `execAndGet` 起的 `/bin/sh` 会继承）。
+- 终端里敲 `lspci` 时祖先是 zsh/kitty 而不是 Hyprland，仍走真实命令，不受影响。
+- **验证**：独显 `suspended` 状态下 `hyprctl systeminfo` 从 1.28s 降到 **42ms**，
+  且执行完 `runtime_status` 仍是 `suspended`（不再唤醒独显，也省电）。
+- 上游根治方向：waybar 在启动时探测协议而不是首次点击；或 Hyprland 的
+  `systeminfo` 不要在主循环里现场跑 `lspci`（缓存结果）。
+
+---
+
 ## 8. 已知遗留 / 待办
 
 | 项 | 说明 |

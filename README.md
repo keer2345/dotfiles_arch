@@ -25,3 +25,10 @@ yadm status
 - [Openbox](.config/openbox/README.md)
 - [bspwm](.config/bspwm/README.md)
 
+## 中文输入法
+采用 **fcitx5 + rime**
+- 雾凇拼音 `rime-ice-pinyin-git` (可选 `rime-ice`，其还包含了双拼)
+- 五笔 `rime-wubi` (可选 `oh-my-rime-wubi86_jidian-git`、`oh-my-rime-wubi98_mint-git`)
+
+## 其它
+- [vsftpd搭建](./.yadm_doc/vsftpd.md)

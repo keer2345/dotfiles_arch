@@ -81,6 +81,17 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
+-- 避免 waybar 首次点击工作区时卡顿：
+-- waybar 的 Hyprland IPC 协议探测会发 `systeminfo`，Hyprland 在主循环里同步执行
+-- `lspci -vnn | grep ...`；lspci 读 PCI 配置空间会唤醒 runtime-suspended 的 NVIDIA
+-- 独显（约 1.3s），导致整个合成器停顿。把带 lspci 缓存包装脚本的目录放到 Hyprland
+-- PATH 最前面，只影响 Hyprland 自己起的子进程（详见 ~/.local/lib/hypr-nowake/lspci）。
+local nowake_dir = "/home/keer/.local/lib/hypr-nowake"
+local cur_path = os.getenv("PATH") or "/usr/local/bin:/usr/bin:/bin"
+if not string.find(cur_path, nowake_dir, 1, true) then
+    hl.env("PATH", nowake_dir .. ":" .. cur_path)
+end
+
 ----------------------
 ---- PERMISSIONS ------
 ----------------------
